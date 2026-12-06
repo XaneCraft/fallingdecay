@@ -1,3 +1,7 @@
+
+modLoader="javafml"
+loaderVersion="[1,)"
+
 license="${mod_license}"
 
 [[mods]]
@@ -8,8 +12,8 @@ displayName="${mod_name}"
 authors="Xanecraft"
 
 description='''
-Falling Decay gradually removes abandoned dropped items
-and makes unsupported blocks fall naturally.
+Falling Decay gradually removes naturally generated floating formations after 10 minutes of being unsupported.
+Player-placed structures are protected.
 '''
 
 [[dependencies.${mod_id}]]
