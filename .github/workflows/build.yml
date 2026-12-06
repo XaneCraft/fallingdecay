@@ -1,32 +1,32 @@
 
-name: Build Falling Decay
+name: Set Up Gradle Wrapper
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
-  build:
+  wrapper:
     runs-on: ubuntu-latest
 
     steps:
       - name: Download repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 25
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Make Gradle executable
-        run: chmod +x gradlew
+      - name: Generate Gradle wrapper
+        run: |
+          gradle wrapper --gradle-version 9.2.1
 
-      - name: Build mod
-        run: ./gradlew build
-
-      - name: Upload mod JAR
+      - name: Save wrapper files
         uses: actions/upload-artifact@v4
         with:
-          name: falling-decay-mod-jar
-          path: build/libs/*.jar
+          name: gradle-wrapper
+          path: |
+            gradlew
+            gradlew.bat
+            gradle/wrapper/
