@@ -1,7 +1,6 @@
 
-name: Set Up Gradle Wrapper
-
 on:
+  push:
   workflow_dispatch:
 
 jobs:
