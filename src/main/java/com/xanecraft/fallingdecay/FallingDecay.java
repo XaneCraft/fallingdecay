@@ -1,3 +1,4 @@
+
 package com.xanecraft.fallingdecay;
 
 import net.minecraft.core.BlockPos;
@@ -7,7 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 @EventBusSubscriber(modid = "fallingdecay")
-public class FallingDecayEvents {
+public class FallingDecay {
 
     @SubscribeEvent
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
