@@ -1,15 +1,25 @@
-
 package com.xanecraft.fallingdecay;
 
-import net.neoforged.fml.common.Mod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
-@Mod(FallingDecay.MOD_ID)
-public class FallingDecay {
+@EventBusSubscriber(modid = "fallingdecay")
+public class FallingDecayEvents {
 
-    public static final String MOD_ID = "fallingdecay";
+    @SubscribeEvent
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
 
-    public FallingDecay() {
-        System.out.println("Falling Decay has loaded!");
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+
+        BlockPos pos = event.getPos();
+
+        ProtectedBlockData data = ProtectedBlockData.get(level);
+
+        data.protect(pos);
     }
 }
-
